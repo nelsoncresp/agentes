@@ -1,0 +1,42 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["AGENTS.md", "DOMAIN.md", "memory/HOT_CONTEXT.md"],
+  "commands": {
+    "bologna": {
+      "agent": "bologna",
+      "subagent": false,
+      "template": "Inicia el CLI interactivo de @bologna: muestra el HUD con `node banner-imperio.js` y lanza el cuestionario de 4 preguntas (Proyecto/Misión/Usuarios, Frontend, Backend/BD, Reglas Críticas) usando como defecto los valores ya presentes en DOMAIN.md, esperando mi respuesta. No escribas archivos hasta que responda.",
+      "description": "CLI interactivo: cuestionario de 4 preguntas para nuevo proyecto"
+    },
+    "milano": {
+      "agent": "milano",
+      "template": "Revisa DOMAIN.md y diseña la siguiente tarea en DESIGN.md y WORKFLOW_STATE.md: $ARGUMENTS",
+      "description": "Diseñar flujo UI/UX y criterios de aceptación"
+    },
+    "torino": {
+      "agent": "torino",
+      "template": "Implementa la especificación aprobada en WORKFLOW_STATE.md siguiendo AGENTS.md y las Skills Activas de DOMAIN.md.",
+      "description": "Implementar código limpio según spec"
+    },
+    "verona": {
+      "agent": "verona",
+      "template": "Ejecuta el smoke test de @verona contra el entorno real: tests, arranque con .env, health, login QA, matriz 401/403/200, build y proxy. Escribe SMOKE_PASS o SMOKE_FAIL con evidencia en WORKFLOW_STATE.md.",
+      "description": "Smoke test E2E rápido tras implementaciones"
+    },
+    "venezia": {
+      "agent": "venezia",
+      "template": "Audita y poda el código recién creado en WORKFLOW_STATE.md para eliminar exceso de IA.",
+      "description": "Limpiar y simplificar código (Anti-Slop)"
+    },
+    "roma": {
+      "agent": "roma",
+      "template": "Ejecuta pruebas reales de negocio y casos borde contra la implementación actual.",
+      "description": "Auditar reglas de negocio y ejecutar QA"
+    },
+    "firenze": {
+      "agent": "firenze",
+      "template": "Compacta WORKFLOW_STATE.md en memory/HOT_CONTEXT.md (máx 60 líneas) y limpia la pizarra.",
+      "description": "Guardar memoria compacta y cerrar tarea"
+    }
+  }
+}
